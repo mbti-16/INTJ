@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدونة عن نمط شخصية INTJ</title>
+    <style>
+        /* CSS */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: var(--dark-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        nav li {
+            margin: 0 1rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .intro {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .intro p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .traits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .trait-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .trait-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .trait-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .trait-card h3 i {
+            margin-left: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .strengths-weaknesses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .strengths, .weaknesses {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .strengths h3, .weaknesses h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .strengths ul, .weaknesses ul {
+            list-style-position: inside;
+        }
+
+        .strengths li, .weaknesses li {
+            margin-bottom: 0.8rem;
+            padding-right: 1rem;
+        }
+
+        .strengths li::marker {
+            color: #27ae60;
+        }
+
+        .weaknesses li::marker {
+            color: var(--accent-color);
+        }
+
+        .careers {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .career-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .career-item {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 6px;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+
+        .career-item:hover {
+            background-color: #dfe6e9;
+        }
+
+        .quiz {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            padding: 1rem;
+            background-color: var(--light-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .quiz-option:hover {
+            background-color: #dfe6e9;
+        }
+
+        .quiz-option.selected {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .quiz-result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: var(--light-color);
+            border-radius: 6px;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HTML -->
+    <header>
+        <div class="container">
+            <h1>نمط شخصية INTJ</h1>
+            <p class="subtitle">المهندس - الاستراتيجي - المفكر</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#intro">مقدمة</a></li>
+                <li><a href="#traits">الخصائص</a></li>
+                <li><a href="#strengths-weaknesses">نقاط القوة والضعف</a></li>
+                <li><a href="#careers">المهن المناسبة</a></li>
+                <li><a href="#quiz">اختبار شخصية</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="intro">
+            <h2 class="section-title">مقدمة عن نمط INTJ</h2>
+            <div class="intro">
+                <p>INTJ هو أحد أنماط الشخصية الستة عشر في مؤشر مايرز بريغز (MBTI). يمثل هذا النمط الأشخاص الذين يتمتعون بالصفات التالية:</p>
+                <p>INTJ هو اختصار لـ:
+                    <strong>I</strong>ntroverted (الانطوائي) - 
+                    <strong>N</strong>tuitive (الحدسي) - 
+                    <strong>T</strong>hinking (المفكر) - 
+                    <strong>J</strong>udging (الحازم)
+                </p>
+                <p>يُعرف أصحاب هذا النمط باسم "المهندسين" أو "المستراتيجيين" بسبب قدراتهم التحليلية الفائقة وتفكيرهم الاستراتيجي. يمثلون حوالي 2% من السكان، مما يجعلهم من أكثر الأنماط ندرة.</p>
+            </div>
+        </section>
+
+        <section id="traits">
+            <h2 class="section-title">الخصائص الرئيسية</h2>
+            <div class="traits-grid">
+                <div class="trait-card">
+                    <h3><i>🧠</i> التفكير الاستراتيجي</h3>
+                    <p>يتمتع INTJ بقدرة فائقة على رؤية الصورة الكبيرة وتطوير خطط طويلة المدى. غالبًا ما يتوقع المشاكل المحتملة ويضع استراتيجيات بديلة.</p>
+                </div>
+                <div class="trait-card">
+                    <h3><i>🔍</i> التحليل المنطقي</h3>
+                    <p>يستخدم INTJ المنطق والعقلانية في اتخاذ القرارات. يفضل الحقائق والبيانات على المشاعر والعواطف عند تحليل المواقف.</p>
+                </div>
+                <div class="trait-card">
+                    <h3><i>💡</i> الإبداع والابتكار</h3>
+                    <p>يمتلك INTJ قدرة على التفكير خارج الصندوق وإيجاد حلول مبتكرة للمشكلات المعقدة. غالبًا ما يطورون أفكارًا ونظريات فريدة.</p>
+                </div>
+                <div class="trait-card">
+                    <h3><i>🎯</i> التركيز والتصميم</h3>
+                    <p>بمجرد أن يحدد INTJ هدفًا، يظل مركزًا ومصممًا على تحقيقه. نادرًا ما يتشتت انتباهه بالملهيات أو العقبات المؤقتة.</p>
+                </div>
+                <div class="trait-card">
+                    <h3><i>🤝</i> الاستقلالية</h3>
+                    <p>يفضل INTJ العمل بمفرده ويعتمد على نفسه في إنجاز المهام. يقدر وقت الخلوة للتفكير والتخطيط بعمق.</p>
+                </div>
+                <div class="trait-card">
+                    <h3><i>📚</i> حب المعرفة</h3>
+                    <p>يتمتع INTJ بشغف دائم للتعلم واكتساب المعرفة. غالبًا ما يكون واسع المعرفة في مجالات متعددة ويستمتع بمناقشة الأفكار المعقدة.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="strengths-weaknesses">
+            <h2 class="section-title">نقاط القوة والضعف</h2>
+            <div class="strengths-weaknesses">
+                <div class="strengths">
+                    <h3>نقاط القوة</h3>
+                    <ul>
+                        <li>التفكير الاستراتيجي والتخطيط طويل المدى</li>
+                        <li>القدرة على تحليل المعلومات المعقدة</li>
+                        <li>الاستقلالية والاعتماد على الذات</li>
+                        <li>الإبداع في حل المشكلات</li>
+                        <li>التصميم والإصرار على تحقيق الأهداف</li>
+                        <li>الكفاءة والفعالية في العمل</li>
+                        <li>الفضول الفكري وحب التعلم</li>
+                    </ul>
+                </div>
+                <div class="weaknesses">
+                    <h3>نقاط الضعف</h3>
+                    <ul>
+                        <li>الميل للانعزال والانطوائية المفرطة</li>
+                        <li>الصعوبة في التعبير عن المشاعر</li>
+                        <li>التشكيك في آراء الآخرين بسرعة</li>
+                        <li>الميل للكمالية والنقد الذاتي القاسي</li>
+                        <li>عدم الاهتمام بالتفاصيل الروتينية</li>
+                        <li>الصعوبة في التعامل مع النقد الشخصي</li>
+                        <li>الميل للإفراط في التحليل والتأجيل</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="careers">
+            <h2 class="section-title">المهن المناسبة</h2>
+            <div class="careers">
+                <p>بسبب خصائصهم الفريدة، يميل أصحاب نمط INTJ للتفوق في المهن التي تتطلب تفكيرًا استراتيجيًا وتحليليًا. فيما يلي بعض المجالات المناسبة لهم:</p>
+                <div class="career-list">
+                    <div class="career-item">العلماء والباحثون</div>
+                    <div class="career-item">المهندسون والمصممون</div>
+                    <div class="career-item">المحللون الاستراتيجيون</div>
+                    <div class="career-item">المبرمجون ومطورو البرمجيات</div>
+                    <div class="career-item">الأكاديميون والأساتذة</div>
+                    <div class="career-item">المستشارون الإداريون</div>
+                    <div class="career-item">المحامون والقضاة</div>
+                    <div class="career-item">الأطباء وخاصة الجراحون</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz">
+            <h2 class="section-title">اختبار شخصية مبسط</h2>
+            <div class="quiz">
+                <p>اختر الإجابة التي تعكس شخصيتك بشكل أفضل:</p>
+                
+                <div class="quiz-question">
+                    <p>1. كيف تفضل قضاء وقت فراغك؟</p>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="I">القراءة أو العمل على مشروع شخصي بمفردي</div>
+                        <div class="quiz-option" data-value="E">التواجد مع مجموعة من الأصدقاء أو المعارف</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p>2. عند مواجهة مشكلة جديدة، ما هو نهجك المفضل؟</p>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="N">التفكير في الاحتمالات المختلفة والحلول المبتكرة</div>
+                        <div class="quiz-option" data-value="S">التركيز على الحقائق الملموسة والتجارب السابقة</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p>3. كيف تتخذ القرارات المهمة؟</p>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="T">بناءً على المنطق والتحليل الموضوعي</div>
+                        <div class="quiz-option" data-value="F">بناءً على القيم الشخصية وتأثير القرار على الآخرين</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p>4. ما هو أسلوبك في العمل؟</p>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="J">التخطيط المسبق والالتزام بالجدول الزمني</div>
+                        <div class="quiz-option" data-value="P">المرونة والاستجابة للظروف المتغيرة</div>
+                    </div>
+                </div>
+                
+                <button id="submit-quiz">تحقق من نتيجتك</button>
+                
+                <div class="quiz-result" id="quiz-result">
+                    <h3>نتيجتك: <span id="result-type"></span></h3>
+                    <p id="result-description"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>مدونة عن نمط شخصية INTJ &copy; 2023</p>
+            <p>تم إنشاء هذه المدونة لأغراض تعليمية وتثقيفية</p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // تنفيذ اختبار الشخصية
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            const submitButton = document.getElementById('submit-quiz');
+            const quizResult = document.getElementById('quiz-result');
+            const resultType = document.getElementById('result-type');
+            const resultDescription = document.getElementById('result-description');
+            
+            let userAnswers = [];
+            
+            // إضافة حدث النقر على خيارات الاختبار
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // إزالة التحديد من جميع الخيارات في نفس السؤال
+                    const question = this.closest('.quiz-question');
+                    const optionsInQuestion = question.querySelectorAll('.quiz-option');
+                    optionsInQuestion.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // تحديد الخيار المختار
+                    this.classList.add('selected');
+                    
+                    // حفظ الإجابة
+                    const questionIndex = Array.from(document.querySelectorAll('.quiz-question')).indexOf(question);
+                    userAnswers[questionIndex] = this.getAttribute('data-value');
+                });
+            });
+            
+            // معالجة نتائج الاختبار
+            submitButton.addEventListener('click', function() {
+                // التحقق من إجابة جميع الأسئلة
+                if (userAnswers.length < 4) {
+                    alert('يرجى الإجابة على جميع الأسئلة قبل التحقق من النتيجة');
+                    return;
+                }
+                
+                // تحديد نمط الشخصية بناءً على الإجابات
+                const personalityType = userAnswers.join('');
+                
+                // عرض النتيجة
+                resultType.textContent = personalityType;
+                
+                // تخصيص الوصف بناءً على النمط
+                let description = '';
+                switch(personalityType) {
+                    case 'INTJ':
+                        description = 'تهانينا! أنت تنتمي إلى نمط INTJ - المهندس/المستراتيجي. أنت مفكر استراتيجي تحليلي، تتمتع برؤية طويلة المدى وتحب التخطيط للمستقبل.';
+                        break;
+                    case 'INTP':
+                        description = 'أنت تنتمي إلى نمط INTP - المفكر/المبتكر. أنت فضولي وتحب استكشاف الأفكار والنظريات الجديدة.';
+                        break;
+                    case 'ENTJ':
+                        description = 'أنت تنتمي إلى نمط ENTJ - القائد/المدير. أنت قائد طبيعي تحب التخطيط الاستراتيجي وتنظيم الناس والموارد.';
+                        break;
+                    case 'ENTP':
+                        description = 'أنت تنتمي إلى نمط ENTP - المبتكر/المفاوض. أنت مفكر سريع ومبتكر، تحب النقاش واستكشاف الاحتمالات.';
+                        break;
+                    default:
+                        description = 'نمط شخصيتك هو ' + personalityType + '. هذا النمط يختلف عن INTJ ولكل نمط صفاته الفريدة.';
+                }
+                
+                resultDescription.textContent = description;
+                quizResult.classList.add('show');
+            });
+            
+            // تمرير سلس عند النقر على روابط التنقل
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
